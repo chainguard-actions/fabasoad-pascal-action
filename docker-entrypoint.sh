@@ -2,4 +2,5 @@
 
 fpc "$1"
 result=$(${1%.*})
-echo "result=${result}" >> "$GITHUB_OUTPUT"
+safe_result=$(printf '%s' "$result" | tr -d '\n\r')
+echo "result=${safe_result}" >> "$GITHUB_OUTPUT"
